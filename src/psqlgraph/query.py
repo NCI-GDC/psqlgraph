@@ -292,6 +292,8 @@ class GraphQuery(Query):
         if __recurse_level == 0:
             # we only want to mutate for recursive calls!
             filters = copy(filters)
+            if isinstance(path, list):
+                path = path.copy()
 
         assert not self.entity().is_abstract_base(), (
             "Please narrow your search by specifying a node subclass"
